@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata: 
+  name: replica-pod
+  labels:
+    env: prod
+    namespace: dev
+    annotations:
+      description: "This is a replica pod for production environment"
+      imageregistryurl: "470115905389.dkr.ecr.ap-south-1.amazonaws.com/devaratech:latest"
+      developer: "shiva"
+      version: "1.0"
+      created: "2026-12-28"
+spec:
+  minReadySeconds: 8
+  replicas: 4
+  selector:
+    matchLabels:
+      env: prod
+      namespace: dev
+  template:
+    metadata:
+      labels:
+        env: prod
+        namespace: dev
+    spec:
+      containers:
+      - name: myapp
+        image: 470115905389.dkr.ecr.ap-south-1.amazonaws.com/devaratech:latest
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        startupProbe:
+          httpGet:
+            path: /devaratech
+            port: 8080
+            scheme: HTTP
+        livenessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        readinessProbe:
+          grpc:
+            port: 8080  
+            service: gRPC
+      resources:
+        limits:
+          memory: "512Mi"
+          cpu: "500m"
+        requests:
+          memory: "256Mi"
+          cpu: "250m"
+      restartPolicy: Always
+      
