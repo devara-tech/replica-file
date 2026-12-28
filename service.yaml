@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: myapp-service
 spec:
-  type: loadBalancer
+  type: LoadBalancer
   selector:
     env: prod
     namespace: dev
