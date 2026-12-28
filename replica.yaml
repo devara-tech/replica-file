@@ -44,12 +44,12 @@ spec:
           grpc:
             port: 8080  
             service: gRPC
-      resources:
-        limits:
-          memory: "512Mi"
-          cpu: "500m"
-        requests:
-          memory: "256Mi"
-          cpu: "250m"
+        resources:
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
       restartPolicy: Always
       
