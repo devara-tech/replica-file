@@ -7,7 +7,7 @@ metadata:
     namespace: dev
   annotations:
     description: "This is a replica pod for production environment"
-    imageregistryurl: "470115905389.dkr.ecr.ap-south-1.amazonaws.com/devaratech:latest"
+    imageregistryurl: "470115905389.dkr.ecr.ap-south-1.amazonaws.com/nginx-repo"
     developer: "shiva"
     version: "1.0"
     created: "2026-12-28"
@@ -26,7 +26,7 @@ spec:
     spec:
       containers:
       - name: myapp
-        image: 470115905389.dkr.ecr.ap-south-1.amazonaws.com/devaratech:latest
+        image: 470115905389.dkr.ecr.ap-south-1.amazonaws.com/nginx-repo:latest
         ports:
         - containerPort: 8080
           protocol: TCP
